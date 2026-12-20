@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آموزک | یادگیری درس</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<style>
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:400px;text-align:center}
+.modal-box h2{margin-bottom:8px;font-size:1.1rem}
+#q-desc{color:#64748b;font-size:.9rem;margin-bottom:14px}
+#q-options{display:grid;gap:8px;margin-bottom:12px}
+.opt{background:#f1f5f9;border:none;padding:12px;border-radius:12px;font-size:1rem;cursor:pointer;font-family:inherit}
+.opt:active{transform:scale(.97)}
+.opt.correct{background:#bbf7d0}
+.opt.wrong{background:#fecaca}
+#q-feedback{font-weight:bold;margin-bottom:12px}
+#q-close{background:#6366f1;color:#fff;border:none;padding:10px 20px;border-radius:12px;font-family:inherit;cursor:pointer;display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 آموزک</h1>
+  <div class="stats">
+    <span>⭐ امتیاز: <b id="score">0</b></span>
+    <span>🔥 استریک: <b id="streak">0</b></span>
+  </div>
+</header>
+<main id="lessons"></main>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <h2 id="q-title"></h2>
+    <p id="q-desc"></p>
+    <div id="q-options"></div>
+    <p id="q-feedback"></p>
+    <button id="q-close" onclick="closeModal()">بستن</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
